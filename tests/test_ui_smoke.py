@@ -236,3 +236,19 @@ def test_pickup_planner_setting_reaches_the_race_and_hud(app):
         assert race.me.strategy.pickup_solver == (None if mode == "none" else mode)
         assert race.planner_line().startswith(("Pickup planner", "Planner"))
     app.settings.pickup_solver = "dp"
+
+
+def test_narrow_button_labels_are_not_truncated(app, monkeypatch, tmp_path):
+    from smart_racing.ui import widgets
+    cut = set()
+    real = widgets.fit
+
+    def spy(s, size, width):
+        out = real(s, size, width)
+        if out != s and s in ("cost+", "cost-", "val+", "val-", "Open in Explorer"):
+            cut.add(s)
+        return out
+
+    monkeypatch.setattr(widgets, "fit", spy)
+    shoot_all(tmp_path, app)             # draws the knapsack lab and the generator
+    assert not cut

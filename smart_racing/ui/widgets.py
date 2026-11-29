@@ -1,4 +1,4 @@
-"""Shared theme and small widgets. Modern, accessible, polished UI according to ui-skills design principles.
+"""Shared theme and small widgets. Fonts come from pygame's default font, so no asset files.
 
 Every widget has `rect`, `visible`, `handle_event(ev) -> bool` (True = consumed) and `draw(surf)`.
 Hover is tracked from MOUSEMOTION events, so synthetic events work the same as real ones.
@@ -13,36 +13,16 @@ import pygame
 BG = (10, 14, 22)           # Deep obsidian slate
 PANEL = (17, 24, 38)        # Modern elevated card surface
 PANEL_HI = (28, 38, 58)     # Interactive surface base
-PANEL_HOVER = (38, 52, 78)  # Hover surface
 BORDER = (46, 62, 90)       # Refined structural border
-BORDER_HI = (76, 105, 150)  # Highlighted border
 TEXT = (246, 248, 254)      # High-contrast crisp white
 DIM = (148, 162, 185)       # Clean slate secondary text
 ACCENT = (56, 189, 248)     # Vibrant electric cyan
-ACCENT_BG = (18, 48, 76)    # Accent pill background
 GOOD = (52, 211, 153)       # High-octane racing green
-WARN = (251, 146, 60)       # Warm amber
+WARN = (250, 190, 70)       # Amber-yellow: on-screen captions call it "yellow"
 BAD = (240, 90, 90)         # Clean coral crimson
-PURPLE = (192, 132, 252)    # Nitro / shortcut lavender
 ROUTE_COLORS = [(56, 189, 248), (244, 114, 182), (255, 255, 255), (167, 139, 250)]
 
 _fonts: dict[tuple[int, bool], pygame.font.Font] = {}
-_font_family: str | None = None
-
-
-def _resolve_font_family() -> str | None:
-    global _font_family
-    if _font_family is None:
-        if not pygame.font.get_init():
-            pygame.font.init()
-        # Look for clean modern system fonts
-        for candidate in ["segoeui", "calibri", "arial", "dejavusans", "helvetica"]:
-            if pygame.font.match_font(candidate):
-                _font_family = candidate
-                break
-        if _font_family is None:
-            _font_family = ""
-    return _font_family or None
 
 
 def font(size: int = 22, bold: bool = False) -> pygame.font.Font:
@@ -195,8 +175,8 @@ class Button(Widget):
 
         size = 24 if self.rect.h >= 40 else 21
         label_col = (255, 255, 255) if (self.hover and self.enabled) else (TEXT if self.enabled else DIM)
-        text(surf, fit(self.label, size, self.rect.w - 18), self.rect.center, size,
-             label_col, "center", bold=(self.toggled or self.hover))
+        text(surf, fit(self.label, size, self.rect.w - 10), self.rect.center, size,
+             label_col, "center", bold=self.toggled)
 
 
 class Cycle(Widget):
