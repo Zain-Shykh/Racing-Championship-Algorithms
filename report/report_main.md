@@ -3,7 +3,7 @@ title: "Smart Racing Championship: The Algorithmic Racing Challenge"
 ---
 
 **Course:** Design and Analysis of Algorithms  **Section:** X
-**Group members:** 24I-XXXX Name, 24I-YYYY Name, 24I-ZZZZ Name *(placeholders: replace before submission)*
+**Group members:** M. Zain (24I-3126), Nisar Ahmed (24I-3131), Moosa Raza (24I-3022)
 **Deadline:** 05 December 2026
 
 # 1. Title and summary

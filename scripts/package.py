@@ -3,8 +3,8 @@ import sys
 import zipfile
 from pathlib import Path
 
-# Replace the placeholders with the real registration numbers and section before submitting.
-GROUP = "24I-XXXX_24I-YYYY_24I-ZZZZ_Section"
+# Replace "Section" with the real section letter before submitting.
+GROUP = "24I-3126_24I-3131_24I-3022_Section"
 
 ROOT = Path(__file__).resolve().parent.parent
 INCLUDE = ["README.md", "requirements.txt", "main.py", "pytest.ini", "smart_racing", "tests", "docs",

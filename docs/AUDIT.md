@@ -6,7 +6,7 @@ Items marked REPORT can only be closed in `report/` (not editable here); the tex
 | Clause | Status | Was | Evidence |
 |---|---|---|---|
 | 1 Submit playable app, source, README, report, results | MET | MET | `main.py`, `README.md`, `experiments/results/`, `scripts/package.py` |
-| 1 Group names, registration numbers, ZIP name, viva | NOT VERIFIABLE | - | placeholders in report title page; human task |
+| 1 Group names, registration numbers, ZIP name, viva | NOT VERIFIABLE | - | names and registration numbers filled in; section pending |
 | 1 Algorithm Lab calls gameplay code | MET | MET | `ui/lab_registry.py`; `test_registry_is_the_gameplay_functions`, `test_lab_counters_equal_direct_call` |
 | 1 Minimums: 3 circuits, 10 checkpoints, 2 shortcuts, 3+ opponents | MET | MET | `tests/test_tracks.py::test_circuit_passes_validator_and_meets_minimums`, `config.NUM_OPPONENTS` |
 | 2.1 Five screens | MET | MET | `ui/screens/` menu, explorer, race, lab, dashboard; `test_every_screen_opens_and_escape_returns` |
@@ -71,5 +71,5 @@ Items marked REPORT can only be closed in `report/` (not editable here); the tex
 | 9.2 Pseudocode (numbered steps), data structures, correctness, complexity per algorithm | PARTIAL (REPORT) | PARTIAL | report has one-line "core idea" per algorithm: REPORT text below |
 | 9.2 DP and pruning documentation in report, normalisation rationale | PARTIAL (REPORT) | PARTIAL | REPORT text below |
 | 9.2 Integration section accurate | PARTIAL (REPORT) | PARTIAL | Greedy and BFS/DFS rows outdated: corrections below |
-| 9.3 Deliverables: executable, README, PDF, visualisation, results, ZIP | MET | MET | `README.md`, `report/report.pdf`, `scripts/package.py`; ZIP filename uses placeholders (human task) |
+| 9.3 Deliverables: executable, README, PDF, visualisation, results, ZIP | MET | MET | `README.md`, `report/report.pdf`, `scripts/package.py`; ZIP filename still needs the section |
 | Demo and viva | NOT VERIFIABLE | - | human |
